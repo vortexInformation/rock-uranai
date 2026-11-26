@@ -394,11 +394,16 @@ color:#9fe8ff;border:1.5px solid var(--neon-blue);box-shadow:0 0 12px rgba(55,20
 <!-- ================= 4. 2027年の運勢 ================= -->
 <section class="fortune" id="mod-year">
 <h2 class="mincho">2027年の運勢</h2>
-<p class="intro">あなたと重なるアーティストのディスコグラフィから、生年月日と2027年の数字で導く数秘の座標で、2027年の「おすすめの1曲」を選びます。</p>
+<p class="intro">あなたと重なるアーティストのディスコグラフィから、生年月日と2027年の数字をもとに、2027年の「おすすめの1曲」を選びます。</p>
 <div class="result" id="r-year"><span class="placeholder">「占う」を押すと結果が表示されます。</span></div>
 </section>
 
-
+<div class="ad-box" style="text-align:center;margin:36px 0 8px">
+<p style="font-size:11px;color:#aaaabe;margin:0 0 6px;letter-spacing:.2em">PR</p>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BGUE3+D3K36+5IT8+5ZEMP" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261126363022&wid=001&eno=01&mid=s00000025766001005000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGUE3+D3K36+5IT8+5ZEMP" alt="">
+</div>
 
 </div>
 <script>
@@ -917,7 +922,7 @@ if(typeof document!=="undefined"){
     const rd=ROCK_DATA[r.sunI*10+dayIdx];
     if(rd){
       $("r-rock").innerHTML=
-        '<div class="rock-head"><div class="rock-cell">'+SIGNS[r.sunI]+' × 日干「'+STEMS[dayIdx]+'」</div>'
+        '<div class="rock-head">'
         +'<div class="rock-name">'+rd.n+'</div></div>'
         +'<h4 class="mincho">基本性格</h4><p>'+rd.t+'</p>';
     }
