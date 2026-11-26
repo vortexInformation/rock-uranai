@@ -1085,7 +1085,7 @@ if(typeof document!=="undefined"){
       $("shareNative").onclick=()=>{ if(navigator.share){ navigator.share({title:'ROCK占い｜YADALab PRESENTS',text:shareText,url:pageURL}).catch(()=>{}); } };
       $("mod-share").style.display='';
     }
-    const yearTextHTML='<div class="year-text"><p>あなたの日干（'+STEMS[dayIdx]+'）から見た2027年の天干「丁」は、通変星で<strong>'+ryStar+'</strong>にあたります。'+RYUNEN_TEXT[ryStar]+'</p><p>'+PY_TEXT[pySum]+'</p></div>';
+    const yearTextHTML='<div class="year-text"><p>'+RYUNEN_TEXT[ryStar]+'</p><p>'+PY_TEXT[pySum]+'</p></div>';
     $("r-year").innerHTML=yearTextHTML+songHTML;
   });
   if(!navigator.share){ const nb=$("shareNative"); if(nb) nb.style.display="none"; }
