@@ -380,6 +380,7 @@ animation:songShine 4.5s linear infinite}
 color:#9fe8ff;border:1.5px solid var(--neon-blue);box-shadow:0 0 12px rgba(55,200,255,.45), inset 0 0 10px rgba(55,200,255,.18);text-shadow:0 0 6px rgba(55,200,255,.7)}
 .song-btn:active{opacity:.85}
 .song-btn:hover{box-shadow:0 0 18px rgba(55,200,255,.7),0 0 40px rgba(55,200,255,.3), inset 0 0 14px rgba(55,200,255,.28);text-shadow:0 0 9px rgba(55,200,255,.95)}
+@media (max-width:640px){.song-item .t{font-size:12.5px;letter-spacing:.03em;white-space:nowrap}.song-item .song-title{font-size:24px}}
 </style>
 </head>
 <body>
@@ -425,7 +426,7 @@ color:#9fe8ff;border:1.5px solid var(--neon-blue);box-shadow:0 0 12px rgba(55,20
 
 <!-- ================= ROCK占い ================= -->
 <section class="fortune" id="mod-rock">
-<h2 class="mincho">ROCK占い ― あなたのアーティスト</h2>
+<h2 class="mincho">あなたのアーティスト</h2>
 <p class="intro">独自の占術で導き出した、あなたと重なる実在のロックアーティストを1名選び、その人の歩みになぞらえた基本性格を表示します。</p>
 <div class="result" id="r-rock"><span class="placeholder">「占う」を押すと結果が表示されます。</span></div>
 </section>
@@ -1041,7 +1042,7 @@ if(typeof document!=="undefined"){
       if(ti<0) ti=(n1-1)%trks.length;
       const song=trks[ti];
       const q=encodeURIComponent(song+" "+rd.u);
-      songHTML='<div class="comp-item song-item"><div class="t">♪ おすすめの1曲 ― 2027年のあなたへ ♪</div>'
+      songHTML='<div class="comp-item song-item"><div class="t">♪ おすすめの1曲 <span class="t2">2027年のあなたへ ♪</span></div>'
         +'<p class="song-title">「'+song+'」</p>'
         +'<p class="song-album">収録アルバム：『'+albs[ai][0]+'』／'+rd.u+'</p>'
         +'<p><a class="song-btn" href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener">Googleで検索</a></p></div>';
