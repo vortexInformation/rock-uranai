@@ -396,6 +396,8 @@ color:#9fe8ff;border:1.5px solid var(--neon-blue);box-shadow:0 0 12px rgba(55,20
 .share-btn{flex:1 1 100px;text-align:center;padding:11px 8px;border-radius:999px;border:1.5px solid #4fc3ff;color:#bfe6ff;background:rgba(20,30,60,.35);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit;box-shadow:0 0 10px rgba(79,195,255,.35),inset 0 0 8px rgba(79,195,255,.18)}
 .share-btn.line{border-color:#3fe07a;color:#c9f7da;box-shadow:0 0 10px rgba(63,224,122,.35),inset 0 0 8px rgba(63,224,122,.18)}
 .share-btn.copy{border-color:#ff5ea8;color:#ffd7ea;box-shadow:0 0 10px rgba(255,46,136,.35),inset 0 0 8px rgba(255,46,136,.18)}
+.share-btn.fb{border-color:#8f7bff;color:#ddd2ff;box-shadow:0 0 10px rgba(143,123,255,.35),inset 0 0 8px rgba(143,123,255,.18)}
+.share-btn.native{border-color:#ff5ea8;color:#ffd7ea;box-shadow:0 0 10px rgba(255,46,136,.35),inset 0 0 8px rgba(255,46,136,.18)}
 .share-btn:active{opacity:.8}
 </style>
 </head>
@@ -459,8 +461,9 @@ color:#9fe8ff;border:1.5px solid var(--neon-blue);box-shadow:0 0 12px rgba(55,20
 <p class="intro">あなたのアーティストとおすすめの1曲を、そのまま投稿できます。</p>
 <div class="share-row">
 <a class="share-btn" id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
+<a class="share-btn fb" id="shareFB" href="#" target="_blank" rel="noopener">Facebook</a>
 <a class="share-btn line" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
-<button type="button" class="share-btn copy" id="shareCopy">文章をコピー</button>
+<button type="button" class="share-btn native" id="shareNative">共有する</button>
 </div>
 </section>
 
@@ -1078,15 +1081,14 @@ if(typeof document!=="undefined"){
       const pageURL='https://vortexinformation.github.io/rock-uranai/index-rock.html';
       $("shareX").href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText+'\n')+'&url='+encodeURIComponent(pageURL)+'&hashtags='+encodeURIComponent('ROCK占い');
       $("shareLine").href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(pageURL)+'&text='+encodeURIComponent(shareText);
-      $("shareCopy").onclick=()=>{
-        const done=()=>{ const b=$("shareCopy"); const o=b.textContent; b.textContent='コピーしました'; setTimeout(()=>{ b.textContent=o; },1600); };
-        if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(shareText+'\n'+pageURL).then(done).catch(done); } else { done(); }
-      };
+      $("shareFB").href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(pageURL);
+      $("shareNative").onclick=()=>{ if(navigator.share){ navigator.share({title:'ROCK占い｜YADALab PRESENTS',text:shareText,url:pageURL}).catch(()=>{}); } };
       $("mod-share").style.display='';
     }
     const yearTextHTML='<div class="year-text"><p>あなたの日干（'+STEMS[dayIdx]+'）から見た2027年の天干「丁」は、通変星で<strong>'+ryStar+'</strong>にあたります。'+RYUNEN_TEXT[ryStar]+'</p><p>'+PY_TEXT[pySum]+'</p></div>';
     $("r-year").innerHTML=yearTextHTML+songHTML;
   });
+  if(!navigator.share){ const nb=$("shareNative"); if(nb) nb.style.display="none"; }
 
 }
 </script>
