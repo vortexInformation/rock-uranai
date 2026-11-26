@@ -392,6 +392,11 @@ color:#9fe8ff;border:1.5px solid var(--neon-blue);box-shadow:0 0 12px rgba(55,20
 .song-btn:active{opacity:.85}
 .song-btn:hover{box-shadow:0 0 18px rgba(55,200,255,.7),0 0 40px rgba(55,200,255,.3), inset 0 0 14px rgba(55,200,255,.28);text-shadow:0 0 9px rgba(55,200,255,.95)}
 @media (max-width:640px){.song-item .t{font-size:12.5px;letter-spacing:.03em;white-space:nowrap}.song-item .song-title{font-size:24px}}
+.share-row{display:flex;gap:10px;flex-wrap:wrap}
+.share-btn{flex:1 1 100px;text-align:center;padding:11px 8px;border-radius:999px;border:1.5px solid #4fc3ff;color:#bfe6ff;background:rgba(20,30,60,.35);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit;box-shadow:0 0 10px rgba(79,195,255,.35),inset 0 0 8px rgba(79,195,255,.18)}
+.share-btn.line{border-color:#3fe07a;color:#c9f7da;box-shadow:0 0 10px rgba(63,224,122,.35),inset 0 0 8px rgba(63,224,122,.18)}
+.share-btn.copy{border-color:#ff5ea8;color:#ffd7ea;box-shadow:0 0 10px rgba(255,46,136,.35),inset 0 0 8px rgba(255,46,136,.18)}
+.share-btn:active{opacity:.8}
 </style>
 </head>
 <body>
@@ -447,6 +452,16 @@ color:#9fe8ff;border:1.5px solid var(--neon-blue);box-shadow:0 0 12px rgba(55,20
 <h2 class="mincho">2027年の運勢</h2>
 <p class="intro">あなたと重なるアーティストのディスコグラフィから、生年月日と2027年の数字をもとに、2027年の「おすすめの1曲」を選びます。</p>
 <div class="result" id="r-year"><span class="placeholder">「占う」を押すと結果が表示されます。</span></div>
+</section>
+
+<section class="fortune" id="mod-share" style="display:none">
+<h2 class="mincho">結果をシェアする</h2>
+<p class="intro">あなたのアーティストとおすすめの1曲を、そのまま投稿できます。</p>
+<div class="share-row">
+<a class="share-btn" id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
+<a class="share-btn line" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="share-btn copy" id="shareCopy">文章をコピー</button>
+</div>
 </section>
 
 <div class="ad-box" style="text-align:center;margin:36px 0 8px">
@@ -1059,6 +1074,15 @@ if(typeof document!=="undefined"){
         +'<p class="song-title">「'+song+'」</p>'
         +'<p class="song-album">収録アルバム：『'+albs[ai][0]+'』／'+rd.u+'</p>'
         +'<p><a class="song-btn" href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener">Googleで検索</a></p></div>';
+      const shareText='私と重なるロックアーティストは「'+rd.n+'」でした！\n2027年のおすすめの1曲は「'+song+'」';
+      const pageURL='https://vortexinformation.github.io/rock-uranai/index-rock.html';
+      $("shareX").href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText+'\n')+'&url='+encodeURIComponent(pageURL)+'&hashtags='+encodeURIComponent('ROCK占い');
+      $("shareLine").href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(pageURL)+'&text='+encodeURIComponent(shareText);
+      $("shareCopy").onclick=()=>{
+        const done=()=>{ const b=$("shareCopy"); const o=b.textContent; b.textContent='コピーしました'; setTimeout(()=>{ b.textContent=o; },1600); };
+        if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(shareText+'\n'+pageURL).then(done).catch(done); } else { done(); }
+      };
+      $("mod-share").style.display='';
     }
     const yearTextHTML='<div class="year-text"><p>あなたの日干（'+STEMS[dayIdx]+'）から見た2027年の天干「丁」は、通変星で<strong>'+ryStar+'</strong>にあたります。'+RYUNEN_TEXT[ryStar]+'</p><p>'+PY_TEXT[pySum]+'</p></div>';
     $("r-year").innerHTML=yearTextHTML+songHTML;
