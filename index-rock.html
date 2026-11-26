@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ROCK占い｜YADALab PRESENTS</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YADALab">
+<meta property="og:title" content="ROCK占い｜YADALab PRESENTS">
+<meta property="og:description" content="生年月日を入れると、あなたと重なる実在のロックアーティストを1名選びます。基本性格と、2027年のおすすめの1曲つき。">
+<meta property="og:url" content="https://vortexinformation.github.io/rock-uranai/index-rock.html">
+<meta property="og:image" content="https://vortexinformation.github.io/rock-uranai/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ROCK占い｜YADALab PRESENTS">
+<meta name="twitter:description" content="生年月日を入れると、あなたと重なる実在のロックアーティストを1名選びます。基本性格と、2027年のおすすめの1曲つき。">
+<meta name="twitter:image" content="https://vortexinformation.github.io/rock-uranai/ogp.jpg">
+<meta name="description" content="生年月日を入れると、あなたと重なる実在のロックアーティストを1名選びます。基本性格と、2027年のおすすめの1曲つき。">
 <style>
 :root{
 --bg:#14101f; --panel:#1e1838; --panel2:#1a1430; --panel3:#221a42;
@@ -1018,6 +1029,8 @@ if(typeof document!=="undefined"){
         +'<h4 class="mincho">基本性格</h4><p>'+rd.t+'</p>';
       playRockFX();
     }
+    const rockSec=$("mod-rock");
+    if(rockSec) rockSec.scrollIntoView({behavior:"smooth",block:"start"});
 
     /* ===== 2027年の運勢 ===== */
     const yStem27=3; /* 2027年は丁未：天干インデックス3=丁 */
