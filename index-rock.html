@@ -409,6 +409,20 @@ color:#9fe8ff;border:1.5px solid var(--neon-blue);box-shadow:0 0 12px rgba(55,20
 #mod-year{border:3px solid #ffe7c4;box-shadow:0 0 8px rgba(255,154,31,.9),0 0 24px rgba(255,154,31,.55),0 0 54px rgba(255,154,31,.32),inset 0 0 8px rgba(255,154,31,.75),inset 0 0 26px rgba(255,154,31,.38)}
 #mod-share{border:3px solid #d6ffd9;box-shadow:0 0 8px rgba(61,255,122,.9),0 0 24px rgba(61,255,122,.55),0 0 54px rgba(61,255,122,.32),inset 0 0 8px rgba(61,255,122,.75),inset 0 0 26px rgba(61,255,122,.38)}
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&display=swap" rel="stylesheet">
+<style>
+/* fonts: gothic headings, rock font for artist name & song title (2026-12-01) */
+.mincho{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif}
+.rock-name{font-family:"RocknRoll One","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif}
+.song-item .song-title{font-family:"RocknRoll One","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif}
+#mod-rock h2{font-size:17px}
+.rock-name.fx{animation:rockReveal 3.8s ease-out both, neonBreath 3.4s ease-in-out 3.9s infinite}
+@keyframes neonBreath{0%,100%{filter:brightness(1)}38%{filter:brightness(1.22)}55%{filter:brightness(.84)}70%{filter:brightness(1.06)}}
+@media (prefers-reduced-motion: reduce){.rock-name.fx{animation:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
