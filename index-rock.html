@@ -67,6 +67,7 @@ font-family:inherit;color-scheme:dark;
 .sel-row select:first-child{flex:1.5}
 .field select{-webkit-appearance:none;appearance:none;padding:10px 24px 10px 10px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23cbb26a' stroke-width='1.6' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px}
 @media (max-width:380px){.field select{padding-right:22px}}
+@media (max-width:350px){.sel-row{flex-wrap:wrap}#birthYear{flex:1 1 100%}}
 .field input[type="time"]{-webkit-appearance:none;appearance:none}
 .field input[type="date"]{-webkit-appearance:none;appearance:none}
 .checkline{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:12px}
@@ -1076,7 +1077,7 @@ if(typeof document!=="undefined"){
       playRockFX();
     }
     const rockSec=$("mod-rock");
-    if(rockSec) rockSec.scrollIntoView({behavior:"smooth",block:"start"});
+    if(rockSec){ if(document.documentElement.classList.contains("in-embed")){ rockSec.scrollIntoView({behavior:"auto",block:"start"}); setTimeout(()=>rockSec.scrollIntoView({behavior:"auto",block:"start"}),700); } else { rockSec.scrollIntoView({behavior:"smooth",block:"start"}); } }
 
     /* ===== 2027年の運勢 ===== */
     const yStem27=3; /* 2027年は丁未：天干インデックス3=丁 */
