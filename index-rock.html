@@ -1146,10 +1146,17 @@ html.switch-mode .vw-out{opacity:0!important}
   view.appendChild(again);
   var card=document.querySelector('.form-card'), btn=document.getElementById('calcBtn');
   var showingForm=true;
+  var IN_EL=!!window.__ROCK_ELEMENT;
+  function scrollToEl(el){
+    if(!IN_EL || !el) return;
+    var y=el.getBoundingClientRect().top + window.pageYOffset - 64;
+    window.scrollTo({top: Math.max(y,0), behavior:'smooth'});
+  }
   card.addEventListener('click', function(e){
     if(e.target!==btn || !showingForm) return;
     showingForm=false;
     view.classList.add('on');
+    setTimeout(function(){ scrollToEl(view); }, 520);
     card.classList.add('vw-out');
     setTimeout(function(){ card.style.display='none'; }, 480);
     setTimeout(function(){
@@ -1166,7 +1173,7 @@ html.switch-mode .vw-out{opacity:0!important}
       view.classList.remove('on'); view.classList.remove('vw-out');
       card.style.display=''; void card.offsetWidth; card.classList.remove('vw-out');
       showingForm=true;
-      window.scrollTo(0,0);
+      if(IN_EL){ scrollToEl(card); } else { window.scrollTo(0,0); }
     }, 320);
     card.classList.add('vw-out');
   });
