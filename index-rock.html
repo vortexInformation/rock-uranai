@@ -1134,7 +1134,7 @@ html.switch-mode .vw-out{opacity:0!important}
 </style>
 <script>
 (function(){
-  if(window.self===window.top) return;
+  if(window.self===window.top && !window.__ROCK_ELEMENT) return;
   document.documentElement.classList.add('switch-mode');
   var rock=document.getElementById('mod-rock'), year=document.getElementById('mod-year'), share=document.getElementById('mod-share');
   if(!rock||!year) return;
