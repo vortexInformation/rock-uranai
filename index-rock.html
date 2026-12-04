@@ -1080,7 +1080,7 @@ if(typeof document!=="undefined"){
       playRockFX();
     }
     const rockSec=$("mod-rock");
-    if(rockSec){ if(document.documentElement.classList.contains("in-embed")){ rockSec.scrollIntoView({behavior:"auto",block:"start"}); setTimeout(()=>rockSec.scrollIntoView({behavior:"auto",block:"start"}),700); } else { rockSec.scrollIntoView({behavior:"smooth",block:"start"}); } }
+    if(rockSec){ if(document.documentElement.classList.contains("switch-mode")){ /* view-switch: no scroll */ } else if(document.documentElement.classList.contains("in-embed")){ rockSec.scrollIntoView({behavior:"auto",block:"start"}); setTimeout(()=>rockSec.scrollIntoView({behavior:"auto",block:"start"}),700); } else { rockSec.scrollIntoView({behavior:"smooth",block:"start"}); } }
 
     /* ===== 2027年の運勢 ===== */
     const yStem27=3; /* 2027年は丁未：天干インデックス3=丁 */
@@ -1123,6 +1123,54 @@ if(typeof document!=="undefined"){
   if(!navigator.share){ const nb=$("shareNative"); if(nb) nb.style.display="none"; }
 
 }
+</script>
+
+<style>
+html.switch-mode .form-card{transition:opacity .45s ease}
+html.switch-mode #resultView{height:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .45s ease}
+html.switch-mode #resultView.on{height:auto;overflow:visible;visibility:visible;opacity:1}
+html.switch-mode .vw-out{opacity:0!important}
+#againBtn{display:block;margin:26px auto 6px;cursor:pointer}
+</style>
+<script>
+(function(){
+  if(window.self===window.top) return;
+  document.documentElement.classList.add('switch-mode');
+  var rock=document.getElementById('mod-rock'), year=document.getElementById('mod-year'), share=document.getElementById('mod-share');
+  if(!rock||!year) return;
+  var view=document.createElement('div'); view.id='resultView';
+  rock.parentNode.insertBefore(view, rock);
+  view.appendChild(rock); view.appendChild(year); if(share) view.appendChild(share);
+  var again=document.createElement('button');
+  again.type='button'; again.id='againBtn'; again.className='btn'; again.textContent='\u3082\u3046\u4e00\u5ea6\u5360\u3046';
+  view.appendChild(again);
+  var card=document.querySelector('.form-card'), btn=document.getElementById('calcBtn');
+  var showingForm=true;
+  card.addEventListener('click', function(e){
+    if(e.target!==btn || !showingForm) return;
+    showingForm=false;
+    view.classList.add('on');
+    card.classList.add('vw-out');
+    setTimeout(function(){ card.style.display='none'; }, 480);
+    setTimeout(function(){
+      var name=view.querySelector('.rock-name');
+      if(!name){ /* no result produced: revert */
+        view.classList.remove('on'); card.style.display=''; card.classList.remove('vw-out'); showingForm=true;
+      }
+    }, 1200);
+  }, true);
+  again.addEventListener('click', function(){
+    if(showingForm) return;
+    view.classList.add('vw-out');
+    setTimeout(function(){
+      view.classList.remove('on'); view.classList.remove('vw-out');
+      card.style.display=''; void card.offsetWidth; card.classList.remove('vw-out');
+      showingForm=true;
+      window.scrollTo(0,0);
+    }, 320);
+    card.classList.add('vw-out');
+  });
+})();
 </script>
 </body>
 </html>
